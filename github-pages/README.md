@@ -49,7 +49,9 @@ python github-pages/build.py --pyodide CHEMIN/pyodide --base /Matuvu1/
 Le site est produit dans `github-pages/dist/` (ignoré par git). `--base` doit correspondre au chemin du site :
 `/<nom-du-dépôt>/` pour GitHub Pages, `/` pour un domaine dédié.
 
-Site publié : https://augannes.github.io/Matuvu1/
+Sites publiés : https://augannes.github.io/Matuvu1/ (ce dépôt, workflow `pages.yml`) et
+https://augannes.github.io/matuvu2/ (dépôt public `Augannes/matuvu2`, qui ne contient que le site construit avec
+`--base /matuvu2/` ; mise à jour décrite dans son README).
 
 Test navigateur (sert `dist/` comme GitHub Pages, y compris le `404.html` pour les liens profonds ;
 `--url https://augannes.github.io/Matuvu1/` teste le site publié à la place) :
