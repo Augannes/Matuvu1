@@ -3,6 +3,7 @@
  * static files under /<base>/, unknown paths answered by 404.html with status 404.
  *
  *   node github-pages/tests/pages-e2e.js [--base /Matuvu1/] [--dist github-pages/dist]
+ *   node github-pages/tests/pages-e2e.js --url https://augannes.github.io/Matuvu1/   (tests the published site)
  *   SCREENSHOTS=dir node github-pages/tests/pages-e2e.js
  *
  * Requires Playwright (library) and Chromium.
@@ -13,7 +14,8 @@ const path = require("path");
 const { chromium } = require("playwright");
 
 const arg = (name, def) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : def; };
-const BASE_PATH = arg("--base", "/Matuvu1/");
+const REMOTE = arg("--url", null);
+const BASE_PATH = REMOTE ? new URL(REMOTE).pathname.replace(/\/?$/, "/") : arg("--base", "/Matuvu1/");
 const DIST = path.resolve(arg("--dist", path.join(__dirname, "..", "dist")));
 const SHOTS = process.env.SCREENSHOTS;
 const ADMIN = "admin@demo.matuvu", CLIENT = "client@demo.matuvu", PASSWORD = "demo-matuvu-2026";
@@ -52,9 +54,9 @@ function serve() {
 }
 
 (async () => {
-  if (!fs.existsSync(path.join(DIST, "web", "manifest.json"))) { console.error(`no build in ${DIST} (run github-pages/build.py)`); process.exit(2); }
-  const server = await serve();
-  const ORIGIN = `http://127.0.0.1:${server.address().port}`;
+  if (!REMOTE && !fs.existsSync(path.join(DIST, "web", "manifest.json"))) { console.error(`no build in ${DIST} (run github-pages/build.py)`); process.exit(2); }
+  const server = REMOTE ? null : await serve();
+  const ORIGIN = REMOTE ? new URL(REMOTE).origin : `http://127.0.0.1:${server.address().port}`;
   const SITE = ORIGIN + BASE_PATH;
   console.log(`MATUVU GitHub Pages test version — ${SITE}`);
   const browser = await chromium.launch();
@@ -195,7 +197,7 @@ function serve() {
     });
   } finally {
     await browser.close();
-    server.close();
+    server?.close();
   }
   const failed = results.filter((r) => !r.ok).length;
   console.log(`\n${results.length - failed}/${results.length} passed`);

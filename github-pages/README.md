@@ -49,7 +49,10 @@ python github-pages/build.py --pyodide CHEMIN/pyodide --base /Matuvu1/
 Le site est produit dans `github-pages/dist/` (ignoré par git). `--base` doit correspondre au chemin du site :
 `/<nom-du-dépôt>/` pour GitHub Pages, `/` pour un domaine dédié.
 
-Test navigateur (sert `dist/` comme GitHub Pages, y compris le `404.html` pour les liens profonds) :
+Site publié : https://augannes.github.io/Matuvu1/
+
+Test navigateur (sert `dist/` comme GitHub Pages, y compris le `404.html` pour les liens profonds ;
+`--url https://augannes.github.io/Matuvu1/` teste le site publié à la place) :
 
 ```bash
 cd tests/e2e && npm install && npx playwright install chromium

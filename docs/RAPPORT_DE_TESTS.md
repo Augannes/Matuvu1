@@ -16,6 +16,7 @@ Les tests ont été exécutés le 19/12/2026 dans un conteneur Linux (Ubuntu 24.
 | Bout en bout — Playwright, **contre `MATUVU.exe`** sous Windows | **15 réussis**, 0 échec |
 | Test sur Windows **sans Python ni Node.js** | **Non exécuté** (voir « Tests non exécutés ») |
 | Version de test GitHub Pages — Playwright, Chromium (`github-pages/tests/pages-e2e.js`, 20/12/2026) | **11 réussis**, 0 échec |
+| Même test **contre le site publié** https://augannes.github.io/Matuvu1/ (20/12/2026) | **11 réussis**, 0 échec |
 
 ## Tests fonctionnels demandés
 
@@ -118,7 +119,7 @@ Ils ont été vérifiés par captures d'écran, inspectées manuellement :
 4. **Mise à jour réelle d'une version vers une autre** : aucune seconde version n'existe.
 5. **Scripts `.bat`** : non exécutés, car le workflow appelle directement les mêmes commandes. `START_MATUVU.bat` et `BACKUP_MATUVU.bat` sont inclus dans le ZIP.
 
-6. **Version GitHub Pages sous Firefox et Safari**, et sur un vrai téléphone : non testée (seul Chromium est disponible dans l'environnement de test ; l'affichage mobile a été vérifié en émulation). Le déploiement réel sur GitHub Pages n'a pas encore eu lieu : il dépend de l'activation de Pages sur le dépôt.
+6. **Version GitHub Pages sous Firefox et Safari**, et sur un vrai téléphone : non testée (seul Chromium est disponible dans l'environnement de test ; l'affichage mobile a été vérifié en émulation).
 
 Une tentative de compilation sous Wine dans le conteneur Linux a échoué dès le chargeur (« free(): invalid pointer »). C'est pourquoi la compilation passe par GitHub Actions.
 
