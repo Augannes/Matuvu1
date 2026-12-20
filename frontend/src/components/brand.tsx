@@ -11,13 +11,13 @@ export function Logo({ className, light }: { className?: string; light?: boolean
     return <img src="/api/logo" alt={meta.company.name || "MATUVU"} className={cx("h-10 w-auto object-contain", className)} />;
   }
   return (
-    <span className={cx("inline-flex items-center gap-2", className)}>
+    <span className={cx("inline-flex min-w-0 max-w-full items-center gap-2", className)}>
       <svg viewBox="0 0 64 64" className="h-9 w-9 shrink-0" aria-hidden>
         <rect width="64" height="64" rx="14" fill={light ? "#FAF7F2" : "#793B4C"} />
         <path d="M14 46V18h7l11 15 11-15h7v28h-7V30l-11 14-11-14v16z" fill={light ? "#793B4C" : "#FAF7F2"} />
         <rect x="14" y="50" width="36" height="3" rx="1.5" fill="#C8A57A" />
       </svg>
-      <span className={cx("font-display text-xl font-extrabold tracking-tight", light ? "text-ivory" : "text-brand dark:text-ivory")}>
+      <span title={meta?.company?.name || "MATUVU"} className={cx("truncate font-display text-xl font-extrabold tracking-tight", light ? "text-ivory" : "text-brand dark:text-ivory")}>
         {(meta?.company?.name || "MATUVU").toUpperCase()}
       </span>
     </span>

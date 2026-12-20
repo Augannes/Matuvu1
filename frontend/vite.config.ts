@@ -4,6 +4,8 @@ import tailwindcss from "@tailwindcss/vite";
 import { fileURLToPath, URL } from "node:url";
 
 export default defineConfig({
+  // "/" for the desktop app; GitHub Pages build sets MATUVU_BASE (e.g. /Matuvu1/)
+  base: process.env.MATUVU_BASE || "/",
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {

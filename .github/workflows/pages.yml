@@ -1,0 +1,79 @@
+# Builds and tests the MATUVU test version for GitHub Pages (github-pages/), and deploys it when asked.
+#
+# - push to main (files of the test version, backend or interface changed): build + browser test only.
+# - Actions > "GitHub Pages (version de test)" > Run workflow: build + test + deploy.
+# Deploying requires GitHub Pages to be enabled with Source = "GitHub Actions"
+# (Settings > Pages). On a private repository this needs a paid GitHub plan.
+name: GitHub Pages (version de test)
+
+on:
+  push:
+    branches: [main]
+    paths: ["github-pages/**", "backend/app/**", "backend/migrations/**", "frontend/**", "resources/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  PYODIDE_VERSION: "0.29.0"
+  PYODIDE_SHA256: 85395f34a808cc8852f3c4a5f5d47f906a8a52fa05e5cd70da33be82f4d86a58
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Download Pyodide ${{ env.PYODIDE_VERSION }} (checksum verified)
+        run: |
+          curl -fsSL -o pyodide.tar.bz2 "https://github.com/pyodide/pyodide/releases/download/${PYODIDE_VERSION}/pyodide-${PYODIDE_VERSION}.tar.bz2"
+          echo "${PYODIDE_SHA256}  pyodide.tar.bz2" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/pyo" && tar -xjf pyodide.tar.bz2 -C "$RUNNER_TEMP/pyo" && rm pyodide.tar.bz2
+
+      - name: Install interface dependencies
+        working-directory: frontend
+        run: npm ci --no-audit --no-fund
+
+      - name: Build the site
+        run: python github-pages/build.py --pyodide "$RUNNER_TEMP/pyo/pyodide" --base "/${{ github.event.repository.name }}/"
+
+      - name: Browser test (Chromium)
+        working-directory: tests/e2e
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          NODE_PATH="$PWD/node_modules" node ../../github-pages/tests/pages-e2e.js --base "/${{ github.event.repository.name }}/"
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: github-pages/dist
+
+  deploy:
+    if: github.event_name == 'workflow_dispatch'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

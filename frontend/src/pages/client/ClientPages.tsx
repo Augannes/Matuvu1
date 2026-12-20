@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, Route, Routes } from "react-router-dom";
 import { Download, FileText, Inbox, MessageSquareWarning, Package, Plus, ShoppingCart, Wallet } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { api, generateAndOpen } from "@/lib/api";
+import { api, apiHref, generateAndOpen } from "@/lib/api";
 import { useSession } from "@/lib/session";
 import { useToast } from "@/lib/toast";
 import { date, dateTime, money, weight } from "@/lib/format";
@@ -336,7 +336,7 @@ function Documents() {
             { key: "title", header: t("fields.title") },
             { key: "kind", header: t("fields.type"), render: (r: any) => t(`documents.kind_${r.kind}`, { defaultValue: r.kind }) },
             { key: "created_at", header: t("fields.date"), render: (r: any) => dateTime(r.created_at, i18n.language) },
-            { key: "d", header: "", render: (r: any) => <a href={`/api/client/documents/${r.id}/download`} target="_blank" rel="noopener"><Button size="sm" variant="outline" icon={<Download className="h-4 w-4" />}>PDF</Button></a> },
+            { key: "d", header: "", render: (r: any) => <a href={apiHref(`/api/client/documents/${r.id}/download`)} target="_blank" rel="noopener"><Button size="sm" variant="outline" icon={<Download className="h-4 w-4" />}>PDF</Button></a> },
           ]} />}
         </Wrap>
       </Card>

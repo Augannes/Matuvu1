@@ -15,6 +15,7 @@ Les tests ont été exécutés le 19/12/2026 dans un conteneur Linux (Ubuntu 24.
 | Backend (pytest) sous Windows | **54 réussis**, 1 ignoré (test Ctrl+C propre à Linux/macOS) |
 | Bout en bout — Playwright, **contre `MATUVU.exe`** sous Windows | **15 réussis**, 0 échec |
 | Test sur Windows **sans Python ni Node.js** | **Non exécuté** (voir « Tests non exécutés ») |
+| Version de test GitHub Pages — Playwright, Chromium (`github-pages/tests/pages-e2e.js`, 20/12/2026) | **11 réussis**, 0 échec |
 
 ## Tests fonctionnels demandés
 
@@ -117,12 +118,16 @@ Ils ont été vérifiés par captures d'écran, inspectées manuellement :
 4. **Mise à jour réelle d'une version vers une autre** : aucune seconde version n'existe.
 5. **Scripts `.bat`** : non exécutés, car le workflow appelle directement les mêmes commandes. `START_MATUVU.bat` et `BACKUP_MATUVU.bat` sont inclus dans le ZIP.
 
+6. **Version GitHub Pages sous Firefox et Safari**, et sur un vrai téléphone : non testée (seul Chromium est disponible dans l'environnement de test ; l'affichage mobile a été vérifié en émulation). Le déploiement réel sur GitHub Pages n'a pas encore eu lieu : il dépend de l'activation de Pages sur le dépôt.
+
 Une tentative de compilation sous Wine dans le conteneur Linux a échoué dès le chargeur (« free(): invalid pointer »). C'est pourquoi la compilation passe par GitHub Actions.
 
 ## Corrections apportées pendant les tests
 
 | Problème détecté | Correction |
 |---|---|
+| Sur téléphone, un nom d'entreprise long (« MATUVU (démonstration) ») poussait le bouton Menu hors de l'écran | Le nom est tronqué avec « … » ; le Menu reste visible (aussi dans l'application Windows) |
+| Liens « Ouvrir » / « PDF » vers `/api/…` en nouvel onglet : chemin absolu incompatible avec un site servi sous un sous-dossier | Fonction `apiHref()` qui ajoute le chemin de base (inchangé, `/`, pour l'application Windows) |
 | Après connexion, inscription ou configuration, la réponse n'indiquait pas `authenticated` : l'utilisateur était renvoyé vers l'accueil. | `me_payload` renvoie `authenticated: true` ; l'assistant redirige l'équipe vers `/admin`. |
 | Libellés de formulaire non reliés aux champs (accessibilité, lecteurs d'écran). | `Field` associe automatiquement `label` et `id`, plus `aria-describedby`. |
 | Bouton « Voir la boutique » invisible (blanc sur blanc) sur l'accueil. | Styles corrigés. |

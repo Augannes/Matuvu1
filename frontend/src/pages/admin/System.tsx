@@ -460,7 +460,7 @@ function Backups() {
               const r = await api.post("/api/admin/backups/restore", { name: restore.name, confirmation: confirmText.trim() });
               toast.success(t("admin.backups.restored", { safety: r.safety_backup }));
               setRestore(null);
-              setTimeout(() => window.location.assign("/connexion"), 1500);
+              setTimeout(() => window.location.assign(`${import.meta.env.BASE_URL}connexion`), 1500);
             } catch (e) { toast.error(e); } finally { setBusy(false); }
           }}>{t("admin.backups.restore")}</Button></>}>
         {restore && (

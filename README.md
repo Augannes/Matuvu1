@@ -53,6 +53,10 @@ Ouvrir ensuite `http://127.0.0.1:8080`. L'assistant de configuration crée le co
 - [Limitations et coûts](docs/LIMITATIONS_ET_COUTS.md)
 - Conventions pour les contributeurs : [AGENTS.md](AGENTS.md)
 
+## Version de test en ligne (GitHub Pages)
+
+Le répertoire [`github-pages/`](github-pages/README.md) construit une version de démonstration qui fonctionne entièrement dans le navigateur : le vrai backend tourne en WebAssembly (Pyodide), avec des données fictives stockées dans le navigateur du visiteur. Elle se publie par le workflow `pages.yml` (Actions › « GitHub Pages (version de test) » › Run workflow), après avoir activé GitHub Pages (Source : GitHub Actions). Sur un dépôt privé, GitHub Pages exige un forfait GitHub payant.
+
 ## État de la version 1.0.0
 
 `MATUVU.exe` est compilé et testé sous Windows par le workflow GitHub Actions `build-windows.yml` : pytest, Vitest, `--check`, `--backup`, puis 15 tests navigateur contre l'exécutable. Le ZIP `MATUVU-Windows-x64-v1.0.0.zip` se télécharge dans l'onglet **Actions**, artefact `MATUVU-v1.0.0-windows`. Il reste à le tester sur un PC Windows sans outils de développement (voir le rapport de tests).

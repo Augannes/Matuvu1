@@ -1,7 +1,7 @@
 /** Business forms shared by several back-office pages (payments, parcels, deliveries). */
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { api } from "@/lib/api";
+import { api, apiHref } from "@/lib/api";
 import { useSession } from "@/lib/session";
 import { useToast } from "@/lib/toast";
 import { money } from "@/lib/format";
@@ -35,7 +35,7 @@ export function FileField({ label, purpose, value, onChange, accept }: {
             onChange(r.id);
           } catch (err) { toast.error(err); onChange(null); } finally { setBusy(false); }
         }} />
-        {value && <a className="shrink-0 text-xs font-semibold text-brand underline" href={`/api/admin/files/${value}`} target="_blank" rel="noreferrer">{t("common.open")}</a>}
+        {value && <a className="shrink-0 text-xs font-semibold text-brand underline" href={apiHref(`/api/admin/files/${value}`)} target="_blank" rel="noreferrer">{t("common.open")}</a>}
       </div>
     </Field>
   );

@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ArrowLeft, CheckCircle2, FileDown, PackageOpen, Plus, Send, Tag, Truck } from "lucide-react";
-import { api, generateAndOpen } from "@/lib/api";
+import { api, apiHref, generateAndOpen } from "@/lib/api";
 import { useSession } from "@/lib/session";
 import { useToast } from "@/lib/toast";
 import { dateTime, money, weight } from "@/lib/format";
@@ -116,7 +116,7 @@ function ParcelDetail({ id }: { id: number }) {
               [t("fields.shelf"), p.shelf ?? "—"],
               [t("fields.arrived_at"), p.arrived_at ? dateTime(p.arrived_at, i18n.language) : "—"],
               [t("fields.delivered_at"), p.delivered_at ? dateTime(p.delivered_at, i18n.language) : "—"],
-              [t("fields.photo"), p.photo_id ? <a className="text-brand underline" href={`/api/admin/files/${p.photo_id}`} target="_blank" rel="noreferrer">{t("common.open")}</a> : "—"],
+              [t("fields.photo"), p.photo_id ? <a className="text-brand underline" href={apiHref(`/api/admin/files/${p.photo_id}`)} target="_blank" rel="noreferrer">{t("common.open")}</a> : "—"],
             ]} />
             <p className="mt-4 text-xs text-stone-500">{t("admin.parcels.public_tracking")}: <a className="text-brand underline" href={`/suivi/${p.code}`} target="_blank" rel="noreferrer">/suivi/{p.code}</a></p>
           </Card>

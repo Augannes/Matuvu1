@@ -1,0 +1,16 @@
+MATUVU GitHub Pages test version — http://127.0.0.1:38869/Matuvu1/
+        boot 11.5 s
+  PASS  first visit: backend starts in the browser and the home page shows (11.5 s)
+  PASS  deep link (404.html) loads the app (10.0 s)
+  PASS  admin logs in with the demo account and sees demo data (22.5 s)
+  PASS  admin creates a client (written to the in-browser database) (0.3 s)
+  PASS  data and session survive a reload (12.8 s)
+        invoice FAC-CMD-2026-00007-20261220065425336000.pdf 33177 bytes
+  PASS  quote → order → payment → invoice PDF download (10.3 s)
+  PASS  client logs in with the demo account (8.9 s)
+  PASS  an API link opened in a new tab is answered by the open MATUVU tab (0.1 s)
+  PASS  a second MATUVU tab takes over; the first one can take back (17.0 s)
+  PASS  reset erases the browser data (28.8 s)
+  PASS  no request leaves the site and no page error (0.0 s)
+
+11/11 passed

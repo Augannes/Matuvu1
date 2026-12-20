@@ -34,6 +34,7 @@ Règles pour toute personne, ou tout agent IA, qui modifie ce dépôt.
 - Pas de bouton décoratif sans action, pas de formulaire qui affiche « succès » sans enregistrer réellement.
 - Couleurs de marque : #793B4C, #592735, #222222, #C8A57A, #FAF7F2, #FFFFFF. Polices : Plus Jakarta Sans pour les titres, Inter pour le texte.
 - Tailwind v4 : le modificateur important s'écrit en suffixe (`bg-transparent!`).
+- Un lien `<a href>` vers l'API (fichier ouvert dans un nouvel onglet) s'écrit `apiHref("/api/…")`, pour fonctionner aussi dans la version GitHub Pages servie sous un sous-dossier. Les appels `fetch` / `api.*` restent en `/api/…`.
 - Dans un formulaire, envelopper chaque champ dans `<Field label=…>` : il relie le libellé au champ, ce qui sert à l'accessibilité et aux tests.
 
 ## Avant de livrer

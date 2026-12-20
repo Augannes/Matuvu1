@@ -4,7 +4,7 @@ import { useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { FileDown, FileSpreadsheet, FileText, Plus } from "lucide-react";
 import { Bar, BarChart, CartesianGrid, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { api, download, generateAndOpen, qs } from "@/lib/api";
+import { api, apiHref, download, generateAndOpen, qs } from "@/lib/api";
 import { useSession } from "@/lib/session";
 import { useToast } from "@/lib/toast";
 import { date, dateTime, money, today } from "@/lib/format";
@@ -44,7 +44,7 @@ function Payments() {
           { key: "status", header: t("fields.status"), render: (p: any) => <StatusBadge status={p.status} /> },
           { key: "actions", header: "", align: "right", render: (p: any) => (
             <div className="flex justify-end gap-1" onClick={(e) => e.stopPropagation()}>
-              {p.proof_id && <a href={`/api/admin/files/${p.proof_id}`} target="_blank" rel="noreferrer"><Button size="sm" variant="ghost">{t("fields.proof")}</Button></a>}
+              {p.proof_id && <a href={apiHref(`/api/admin/files/${p.proof_id}`)} target="_blank" rel="noreferrer"><Button size="sm" variant="ghost">{t("fields.proof")}</Button></a>}
               {p.status === "pending" && can("payments.write") && <>
                 <ConfirmButton size="sm" variant="primary" message={t("admin.payments.confirm_msg", { amount: money(p.amount_cents) })} onConfirm={() => act(p.id, "confirm")}>{t("common.confirm")}</ConfirmButton>
                 <ConfirmButton size="sm" message={t("admin.payments.reject_msg")} onConfirm={() => act(p.id, "reject")}>{t("common.reject")}</ConfirmButton>

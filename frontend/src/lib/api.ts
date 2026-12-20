@@ -71,6 +71,9 @@ export function qs(params: Record<string, string | number | boolean | undefined 
 }
 
 /** Download a file returned by a GET endpoint (keeps cookies, shows the browser save dialog). */
+/** URL of an API resource for a link the browser opens itself (new tab): includes the site's base path. */
+export const apiHref = (path: string): string => import.meta.env.BASE_URL.replace(/\/$/, "") + path;
+
 export async function download(url: string, fallbackName = "export"): Promise<void> {
   const res = await fetch(url, { credentials: "same-origin" });
   if (!res.ok) {

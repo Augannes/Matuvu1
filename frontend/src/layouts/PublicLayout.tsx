@@ -31,7 +31,7 @@ export default function PublicLayout() {
       )}
       <header className="sticky top-0 z-40 border-b border-stone-200/70 bg-ivory/90 backdrop-blur">
         <div className="container-page flex h-16 items-center justify-between gap-4">
-          <Link to="/" className="shrink-0" aria-label="MATUVU">
+          <Link to="/" className="min-w-0 shrink" aria-label="MATUVU">
             <Logo />
           </Link>
           <nav className="hidden items-center gap-1 lg:flex" aria-label={t("nav.main")}>
@@ -47,7 +47,7 @@ export default function PublicLayout() {
               </NavLink>
             ))}
           </nav>
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <LanguageSwitcher compact />
             <Link to="/devis" className="hidden sm:block">
               <Button size="sm">{t("nav.quote")}</Button>

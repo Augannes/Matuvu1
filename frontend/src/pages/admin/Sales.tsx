@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { FilePlus2, Plus } from "lucide-react";
-import { api } from "@/lib/api";
+import { api, apiHref } from "@/lib/api";
 import { useSession } from "@/lib/session";
 import { useToast } from "@/lib/toast";
 import { date, dateTime, money } from "@/lib/format";
@@ -79,7 +79,7 @@ function Requests() {
               [t("fields.estimated_price"), sel.estimated_price_cents != null ? money(sel.estimated_price_cents, sel.currency) : "—"],
               [t("fields.delivery_mode"), t(`delivery_mode.${sel.delivery_mode}`)],
               [t("fields.product_url"), sel.product_url ? <a className="break-all text-brand underline" href={sel.product_url} target="_blank" rel="noreferrer noopener">{sel.product_url}</a> : "—"],
-              [t("fields.attachment"), sel.attachment_id ? <a className="text-brand underline" href={`/api/admin/files/${sel.attachment_id}`} target="_blank" rel="noreferrer">{t("common.open")}</a> : "—"],
+              [t("fields.attachment"), sel.attachment_id ? <a className="text-brand underline" href={apiHref(`/api/admin/files/${sel.attachment_id}`)} target="_blank" rel="noreferrer">{t("common.open")}</a> : "—"],
             ]} />
             {sel.description && <p className="whitespace-pre-line rounded-xl bg-stone-50 p-3 text-sm dark:bg-stone-800">{sel.description}</p>}
             {writable && (

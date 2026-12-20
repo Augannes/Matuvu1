@@ -261,7 +261,13 @@ La compilation de `MATUVU.exe` doit se faire **sous Windows**, car PyInstaller n
 
 La signature numérique (Authenticode) n'est pas configurée : elle nécessite un certificat payant (voir `LIMITATIONS_ET_COUTS.md`).
 
-## 12. Préparation de la version Internet
+## 12. Version de test GitHub Pages
+
+`github-pages/` produit un site statique où le backend Python tourne dans le navigateur (Pyodide 0.29.0, WebAssembly), sans duplication de logique métier. Un Service Worker intercepte les appels `/api/…` et les relaie à un Web Worker qui appelle l'application FastAPI directement en ASGI ; la base SQLite vit dans IndexedDB. Détails, limites, construction et publication : [`github-pages/README.md`](../github-pages/README.md).
+
+Conséquences pour le frontend : le chemin de base est configurable (`MATUVU_BASE` à la compilation, `/` par défaut) ; un lien que le navigateur ouvre lui-même (nouvel onglet) vers l'API doit passer par `apiHref()` (`frontend/src/lib/api.ts`).
+
+## 13. Préparation de la version Internet
 
 L'architecture permet une mise en ligne sans réécriture :
 

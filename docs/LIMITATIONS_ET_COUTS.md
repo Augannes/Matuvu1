@@ -15,6 +15,7 @@
 11. **Adresses en `.local`.** Elles sont refusées par la validation des e-mails (domaine réservé). Il faut utiliser une adresse réelle.
 12. **Un seul poste.** La base SQLite locale est prévue pour un ordinateur à la fois. Le partage réseau entre plusieurs postes n'est pas pris en charge en 1.0 (voir la préparation PostgreSQL dans `DOCUMENTATION_TECHNIQUE.md`).
 13. **Récupération de mot de passe par e-mail.** Elle n'est pas disponible, faute de serveur d'envoi : la réinitialisation se fait par un administrateur.
+14. **Version de test GitHub Pages** (`github-pages/`). Démonstration uniquement : données fictives propres à chaque navigateur, identifiants de démonstration publics, pas d'e-mail ni de taux automatique, environ 25 Mo au premier chargement, un onglet actif à la fois. Testée automatiquement avec Chromium seulement. Elle ne remplace pas l'application Windows.
 
 ## Budget (60 000 HTG)
 
@@ -29,6 +30,7 @@ Ce sont des estimations indicatives, à confirmer par devis. Taux de référence
 | Poste | Quand | Estimation |
 |---|---|---|
 | Compilation via GitHub Actions | Maintenant | 0 HTG (dépôt public, ou quota gratuit d'un dépôt privé) |
+| Publication de la version de test sur GitHub Pages | Si souhaitée | 0 HTG si le dépôt est public ; dépôt privé : forfait GitHub payant (GitHub Pro ≈ 4 USD, soit ~520 HTG par mois — à vérifier sur github.com/pricing) |
 | Disque ou clé USB pour sauvegardes | Recommandé maintenant | ~1 500 – 6 000 HTG (une fois) |
 | Onduleur (coupures de courant) | Recommandé | ~6 500 – 13 000 HTG (une fois) |
 | Signature numérique de l'exécutable (certificat de signature de code) | Optionnel | ~13 000 – 52 000 HTG par an (100 – 400 USD) |
