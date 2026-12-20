@@ -24,8 +24,9 @@ datas = [
     (str(ROOT / "backend" / "migrations" / "env.py"), "backend/migrations"),
     (str(ROOT / "backend" / "migrations" / "alembic.ini"), "backend/migrations"),
     (str(ROOT / "backend" / "migrations" / "script.py.mako"), "backend/migrations"),
-    (str(ROOT / "backend" / "migrations" / "versions"), "backend/migrations/versions"),
 ]
+# Migration scripts only (never __pycache__, which pytest may have generated next to them)
+datas += [(str(f), "backend/migrations/versions") for f in sorted((ROOT / "backend" / "migrations" / "versions").glob("*.py"))]
 datas += collect_data_files("reportlab")
 datas += collect_data_files("alembic", includes=["**/*.mako", "**/*.pyi"])
 
