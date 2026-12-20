@@ -2,8 +2,8 @@
 
 ## Limitations
 
-1. **`MATUVU.exe` n'est pas livré compilé.** L'environnement de développement (Linux) ne permet pas de compiler un exécutable Windows. Le code, `MATUVU.spec`, `BUILD_WINDOWS.bat` et un workflow GitHub Actions sont prêts ; voir `GUIDE_INSTALLATION.md`, partie B. Le paquet `MATUVU-Windows-x64-v1.0.0.zip` sera produit par cette compilation.
-2. **Aucun test sur Windows propre n'a été réalisé.** Le workflow GitHub Actions l'exécute automatiquement.
+1. **`MATUVU.exe` est compilé par GitHub Actions**, pas dans l'environnement de développement (Linux). Le ZIP Windows se télécharge dans l'onglet Actions du dépôt (artefact `MATUVU-v1.0.0-windows`, conservé 90 jours par défaut), ou se recompile avec `BUILD_WINDOWS.bat`.
+2. **Pas encore testé sur un PC Windows sans Python ni Node.js.** Le test automatique a lieu sur une machine Windows neuve de GitHub, qui contient ces outils.
 3. **Exécutable non signé.** Windows SmartScreen affichera un avertissement au premier lancement.
 4. **Paiements en ligne non intégrés.** MonCash, NatCash et carte ne sont pas reliés à une API. Les paiements sont saisis par l'équipe ou déclarés par le client avec une référence, puis confirmés manuellement. Aucune API n'a été inventée.
 5. **WhatsApp et e-mail.** Les notifications sont préparées (lien `wa.me`, `mailto:`) et envoyées manuellement. L'envoi automatique nécessite WhatsApp Business API et un serveur d'envoi d'e-mails.

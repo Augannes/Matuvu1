@@ -11,8 +11,10 @@ Les tests ont été exécutés le 19/12/2026 dans un conteneur Linux (Ubuntu 24.
 | Bout en bout — Playwright, sur les sources (`tests/e2e`) | **15 réussis**, 0 échec |
 | Bout en bout — Playwright, sur l'exécutable PyInstaller **Linux** | **15 réussis**, 0 échec |
 | Cohérence des traductions FR / HT / EN | OK |
-| Compilation de `MATUVU.exe` (Windows) | **Non exécutée** (voir « Tests non exécutés ») |
-| Test sur Windows propre | **Non exécuté** |
+| Compilation de `MATUVU.exe` (Windows, GitHub Actions `windows-latest`) | **Réussie** — [exécution du 20/12/2026](https://github.com/Augannes/Matuvu1/actions/runs/50574605916) |
+| Backend (pytest) sous Windows | **54 réussis**, 1 ignoré (test Ctrl+C propre à Linux/macOS) |
+| Bout en bout — Playwright, **contre `MATUVU.exe`** sous Windows | **15 réussis**, 0 échec |
+| Test sur Windows **sans Python ni Node.js** | **Non exécuté** (voir « Tests non exécutés ») |
 
 ## Tests fonctionnels demandés
 
@@ -70,17 +72,17 @@ Le conteneur n'a pas été physiquement coupé d'Internet.
 
 ## Tests de compilation
 
-| Vérification | Exécutable PyInstaller Linux | MATUVU.exe (Windows) |
+| Vérification | Exécutable PyInstaller Linux | MATUVU.exe (Windows, GitHub Actions) |
 |---|---|---|
-| Compilation avec `MATUVU.spec` | Réussi (94 Mo, mode dossier) | Non exécuté |
-| Démarrage | Réussi | Non exécuté |
-| Ouverture automatique du navigateur | Non testé (environnement sans écran, `--no-browser`) | Non exécuté |
-| Disponibilité du serveur local | Réussi | Non exécuté |
-| Chargement des ressources (interface, polices, traductions) | Réussi (`--check` + e2e) | Non exécuté |
-| Accès à la base de données, migrations | Réussi | Non exécuté |
-| Génération des documents (PDF) | Réussi (facture téléchargée en e2e) | Non exécuté |
-| Aucune donnée écrite dans le bundle | Réussi (aucun `.db` dans `_internal`) | Non exécuté |
-| Arrêt propre (Ctrl+C) | Réussi (sources) | Non exécuté |
+| Compilation avec `MATUVU.spec` | Réussi (94 Mo, mode dossier) | Réussi (ZIP de 37 Mo) |
+| Démarrage | Réussi | Réussi (`--version`, `--check`, serveur) |
+| Ouverture automatique du navigateur | Non testé (environnement sans écran, `--no-browser`) | Non testé (runner sans écran) |
+| Disponibilité du serveur local | Réussi | Réussi (e2e) |
+| Chargement des ressources (interface, polices, traductions) | Réussi (`--check` + e2e) | Réussi (`--check` + e2e) |
+| Accès à la base de données, migrations | Réussi | Réussi (base créée dans un dossier de données de test, migration appliquée) |
+| Génération des documents (PDF) | Réussi (facture téléchargée en e2e) | Réussi (facture téléchargée en e2e) |
+| Aucune donnée écrite dans le bundle | Réussi (aucun `.db` dans `_internal`) | Réussi (vérifié par le workflow et par `package_release.py`) |
+| Arrêt propre (Ctrl+C) | Réussi (sources) | Non testé sous Windows (signal non automatisable sur le runner) |
 
 La compilation Linux a révélé un module ReportLab chargé dynamiquement (`reportlab.graphics.barcode`) et absent du bundle. Il a été ajouté à `MATUVU.spec`.
 
@@ -109,10 +111,13 @@ Ils ont été vérifiés par captures d'écran, inspectées manuellement :
 
 ## Tests non exécutés
 
-1. **Compilation de `MATUVU.exe` et test sur Windows propre.** L'environnement de développement est un conteneur Linux et PyInstaller ne compile pas vers Windows depuis Linux. Une tentative avec Wine (Ubuntu `wine 9.0`) a échoué dès le chargeur (« free(): invalid pointer ») avant toute exécution. **Aucun `MATUVU.exe` n'a donc été produit, et aucun n'est livré.** Le workflow `.github/workflows/build-windows.yml` effectue la compilation et ces tests sur un runner Windows neuf. `BUILD_WINDOWS.bat` fait de même sur un PC Windows.
-2. **Ouverture automatique du navigateur** : non testée, car l'environnement n'a pas d'écran.
-3. **Mise à jour réelle d'une version vers une autre** : aucune seconde version n'existe.
-4. **Exécution des scripts `.bat`** : ils sont rédigés pour `cmd.exe` mais n'ont pas pu être exécutés sous Linux.
+1. **Test sur un Windows sans Python ni Node.js.** `MATUVU.exe` a été compilé et testé sur une machine virtuelle Windows neuve (GitHub Actions `windows-latest`), mais cette image contient Python et Node.js préinstallés. L'exécutable embarque son propre Python et n'utilise pas celui de la machine. Il reste à vérifier sur un vrai PC Windows qui ne contient aucun outil de développement : extraire le ZIP, lancer `MATUVU.exe`, faire le parcours du guide.
+2. **Ouverture automatique du navigateur** : non testée, car aucun environnement de test n'a d'écran.
+3. **Arrêt par Ctrl+C sous Windows** : testé seulement sous Linux.
+4. **Mise à jour réelle d'une version vers une autre** : aucune seconde version n'existe.
+5. **Scripts `.bat`** : non exécutés, car le workflow appelle directement les mêmes commandes. `START_MATUVU.bat` et `BACKUP_MATUVU.bat` sont inclus dans le ZIP.
+
+Une tentative de compilation sous Wine dans le conteneur Linux a échoué dès le chargeur (« free(): invalid pointer »). C'est pourquoi la compilation passe par GitHub Actions.
 
 ## Corrections apportées pendant les tests
 
@@ -125,6 +130,7 @@ Ils ont été vérifiés par captures d'écran, inspectées manuellement :
 | L'aide du formulaire de paiement disait « en attente » alors qu'un paiement saisi par l'équipe est confirmé immédiatement. | Texte corrigé dans les 3 langues. |
 | Message « Heureux de vous revoir » après une inscription. | Message « Votre compte est créé ». |
 | Module ReportLab manquant dans l'exécutable. | Ajouté à `MATUVU.spec`. |
+| Premier build Windows : l'emballage a refusé un dossier `__pycache__` copié avec les migrations. | `MATUVU.spec` ne copie plus que les fichiers `.py` des migrations. |
 | Réglages propres à SQLite appliqués à tout moteur de base. | Limités à SQLite (préparation PostgreSQL). |
 
 Corrections faites lors du développement initial :

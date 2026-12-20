@@ -55,4 +55,4 @@ Ouvrir ensuite `http://127.0.0.1:8080`. L'assistant de configuration crée le co
 
 ## État de la version 1.0.0
 
-Les résultats de tests (55 pytest, 17 Vitest, 15 tests Playwright sur les sources et sur un build PyInstaller Linux) figurent dans le rapport de tests. **`MATUVU.exe` doit être compilé sous Windows** avec `BUILD_WINDOWS.bat` ou le workflow GitHub Actions `build-windows.yml`. Il n'a pas été produit dans l'environnement de développement, qui tourne sous Linux.
+`MATUVU.exe` est compilé et testé sous Windows par le workflow GitHub Actions `build-windows.yml` : pytest, Vitest, `--check`, `--backup`, puis 15 tests navigateur contre l'exécutable. Le ZIP `MATUVU-Windows-x64-v1.0.0.zip` se télécharge dans l'onglet **Actions**, artefact `MATUVU-v1.0.0-windows`. Il reste à le tester sur un PC Windows sans outils de développement (voir le rapport de tests).

@@ -249,7 +249,7 @@ Les PDF sont générés en français uniquement (`LABELS_FR` dans `services/docu
 La compilation de `MATUVU.exe` doit se faire **sous Windows**, car PyInstaller ne fait pas de compilation croisée. Deux voies sont possibles :
 
 1. **Poste Windows** : `INSTALL_DEV.bat`, puis `BUILD_WINDOWS.bat`. Le résultat est dans `dist\MATUVU\` et `release\MATUVU-Windows-x64-v1.0.0.zip`.
-2. **GitHub Actions** : `.github/workflows/build-windows.yml`, sur un runner `windows-latest` propre (sans Python ni Node préinstallés dans le PATH de l'application). Le workflow :
+2. **GitHub Actions** : `.github/workflows/build-windows.yml`, sur un runner `windows-latest` neuf à chaque exécution. Cette image contient Python et Node.js, mais `MATUVU.exe` n'utilise que le Python qu'il embarque. Le workflow :
    - installe les dépendances ;
    - lance pytest et Vitest ;
    - compile avec PyInstaller ;

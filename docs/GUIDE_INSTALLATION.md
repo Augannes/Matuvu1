@@ -33,7 +33,7 @@ Pour désinstaller, supprimez le dossier `MATUVU`. Les données restent dans `%L
 
 ## B. Compiler MATUVU.exe (technicien)
 
-L'exécutable n'est **pas** livré compilé avec cette version (voir `RAPPORT_DE_TESTS.md`). Deux façons de l'obtenir :
+Le ZIP Windows prêt à l'emploi est produit par GitHub Actions (voir B2). Pour le recompiler, deux façons :
 
 ### B1. Sur un PC Windows
 
@@ -56,7 +56,7 @@ L'exécutable n'est **pas** livré compilé avec cette version (voir `RAPPORT_DE
 
 1. Créez un dépôt GitHub et poussez le code source, qui contient `.github/workflows/build-windows.yml`.
 2. Ouvrez l'onglet **Actions**, puis **Build Windows** › **Run workflow**. Le workflow se lance aussi à chaque push sur `main`.
-3. À la fin, l'artefact `MATUVU-v1.0.0-windows` contient les deux ZIP et leurs empreintes SHA-256.
+3. À la fin, ouvrez l'exécution terminée (coche verte) : l'artefact `MATUVU-v1.0.0-windows`, en bas de la page, contient les deux ZIP et leurs empreintes SHA-256. Il reste téléchargeable 90 jours (durée par défaut de GitHub).
 
 Le workflow teste l'exécutable sur une machine Windows neuve : `--version`, `--check`, `--backup`, puis les 15 tests navigateur de bout en bout contre `MATUVU.exe`.
 
