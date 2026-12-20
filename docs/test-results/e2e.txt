@@ -1,0 +1,18 @@
+MATUVU e2e — http://127.0.0.1:43311 — sources 
+  PASS  first launch redirects to the setup wizard and creates the administrator
+  PASS  admin creates a client
+  PASS  quote preview computes 8 477,50 HTG for 50 USD / 1,5 lb (particulier)
+  PASS  quote saved, sent, accepted -> order
+  PASS  payment recorded (prefilled balance) -> order paid
+  PASS  purchase recorded and invoice PDF downloaded
+  PASS  data and session survive a browser reload
+  PASS  public pages render without untranslated keys
+  PASS  public quote request is stored with a number
+  PASS  contact form is stored
+  PASS  client registers and reaches the client space
+  PASS  language switch to English and Creole
+  PASS  mobile layout has no horizontal overflow
+  PASS  works offline: no request to any Internet host
+  PASS  no JavaScript errors in the browser console
+
+15 passed, 0 failed

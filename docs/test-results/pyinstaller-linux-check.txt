@@ -1,0 +1,30 @@
+==================================================
+                MATUVU APPLICATION                
+==================================================
+
+Version : 1.0.0
+Python : 3.13.18
+Bundle : <build>/MATUVU/_internal
+Data folder : <dossier de test> (standard)
+
+[OK] Interface (frontend)
+[OK] Migrations
+[OK] Polices
+[OK] Traductions
+[OK] Dossier de données accessible en écriture
+[OK] Intégrité SQLite : ok
+[OK] Schéma : 0001_initial (cible 0001_initial) — migration effectuée
+[OK] Moteur PDF
+[INFO] Port 8080 déjà utilisé (un autre port sera choisi)
+
+Application status : Ready
+==================================================
+==================================================
+                MATUVU APPLICATION                
+==================================================
+
+Version : 1.0.0
+Backup : matuvu-backup-20261219-200355-999-manual.zip
+Folder : <dossier de test>/backups
+Size : 13.8 Ko
+==================================================

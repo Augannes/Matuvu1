@@ -1,1 +1,58 @@
-# Matuvu1
+# MATUVU
+
+Application **locale** de gestion pour MATUVU : achat international pour le compte de clients en Haïti, logistique, entreposage, boutique et distribution. Version 1.0.0.
+
+- **Site public** : services, tarifs avec simulateur, demande de devis, suivi de colis, boutique avec réservation, contact, FAQ et pages légales.
+- **Espace client** : demandes, devis (accepter ou refuser), commandes, déclaration de paiement, colis, réservations, documents, réclamations et profil.
+- **Back-office** : clients, demandes, devis avec calcul automatique, commandes, paiements, fonds clients séparés des recettes, dépenses, rapports PDF, Excel et CSV, colis, livraisons, réclamations, stock, caisse, réservations, documents, notifications, utilisateurs, rôles, paramètres, sauvegardes et journal d'audit.
+- **Trois langues** : français, créole haïtien et anglais. Mode sombre dans l'administration.
+- **Fonctionnement 100 % hors ligne**. Les données restent sur l'ordinateur (`%LOCALAPPDATA%\MATUVU`).
+
+## Démarrer
+
+Version exécutable : extraire `MATUVU-Windows-x64-v1.0.0.zip`, puis, dans l'invite de commandes :
+
+```
+cd /d "%USERPROFILE%\Documents\MATUVU"
+MATUVU.exe
+```
+
+Depuis les sources, sous Windows, avec Python 3.13 et Node.js 22 installés :
+
+```
+INSTALL_DEV.bat
+START_MATUVU.bat
+```
+
+Depuis les sources, sous Linux ou macOS :
+
+```
+python3 -m venv .venv && .venv/bin/pip install -r backend/requirements-dev.txt
+(cd frontend && npm ci && npm run build)
+.venv/bin/python launcher.py
+```
+
+Ouvrir ensuite `http://127.0.0.1:8080`. L'assistant de configuration crée le compte administrateur : il n'y a aucun mot de passe par défaut.
+
+## Scripts
+
+| Script | Rôle |
+|---|---|
+| `INSTALL_DEV.bat` | Environnement Python, dépendances, compilation de l'interface |
+| `RUN_DEV.bat` | Développement : API sur le port 8080 et Vite sur le port 5173 |
+| `RUN_TESTS.bat` | Traductions, pytest et Vitest (`RUN_TESTS.bat e2e` ajoute Playwright) |
+| `BUILD_WINDOWS.bat` | Tests, PyInstaller, vérification, ZIP de distribution |
+| `START_MATUVU.bat` / `BACKUP_MATUVU.bat` | Lancement et sauvegarde (inclus dans le paquet Windows) |
+
+## Documentation
+
+- [Guide d'installation](docs/GUIDE_INSTALLATION.md)
+- [Guide d'utilisation](docs/GUIDE_UTILISATEUR.md) (version PDF : `docs/GUIDE_UTILISATEUR.pdf`)
+- [Documentation technique](docs/DOCUMENTATION_TECHNIQUE.md)
+- [Rapport de tests](docs/RAPPORT_DE_TESTS.md)
+- [Limitations et coûts](docs/LIMITATIONS_ET_COUTS.md)
+- Conventions pour les contributeurs : [AGENTS.md](AGENTS.md)
+
+## État de la version 1.0.0
+
+Les résultats de tests (55 pytest, 17 Vitest, 15 tests Playwright sur les sources et sur un build PyInstaller Linux) figurent dans le rapport de tests. **`MATUVU.exe` doit être compilé sous Windows** avec `BUILD_WINDOWS.bat` ou le workflow GitHub Actions `build-windows.yml`. Il n'a pas été produit dans l'environnement de développement, qui tourne sous Linux.

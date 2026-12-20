@@ -1,0 +1,25 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# Node
+node_modules/
+frontend/dist/
+# Build outputs
+build/
+dist/
+release/
+# User / test data — never commit
+dev-data/
+MATUVU_DATA/
+*.db
+*.db-wal
+*.db-shm
+*.log
+.env
+.env.*
+# OS
+.DS_Store
+Thumbs.db
+*.tsbuildinfo

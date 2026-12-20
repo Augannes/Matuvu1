@@ -1,0 +1,65 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/user/MATUVU/.venv/bin/python
+rootdir: /home/user/MATUVU
+configfile: pytest.ini
+testpaths: tests/backend
+plugins: anyio-4.16.0
+collecting ... collected 55 items
+
+tests/backend/test_data_safety.py::test_data_persists_after_restart PASSED
+tests/backend/test_data_safety.py::test_migrations_at_head_and_idempotent PASSED
+tests/backend/test_data_safety.py::test_backup_verify_restore_cycle PASSED
+tests/backend/test_data_safety.py::test_import_rejects_tampered_or_unsafe_archives PASSED
+tests/backend/test_data_safety.py::test_demo_data_load_and_delete_keeps_real_data PASSED
+tests/backend/test_data_safety.py::test_payment_queues_notification_without_sending PASSED
+tests/backend/test_data_safety.py::test_public_forms_store_data PASSED
+tests/backend/test_data_safety.py::test_audit_log_records_sensitive_actions PASSED
+tests/backend/test_launcher.py::test_version_and_help PASSED
+tests/backend/test_launcher.py::test_check_creates_database_in_data_folder PASSED
+tests/backend/test_launcher.py::test_backup_option_creates_archive PASSED
+tests/backend/test_launcher.py::test_choose_port_skips_busy_port PASSED
+tests/backend/test_launcher.py::test_server_runs_locally_single_instance_and_stops_cleanly PASSED
+tests/backend/test_order_flow.py::test_quote_preview_matches_saved_quote PASSED
+tests/backend/test_order_flow.py::test_entrepreneur_tier_applied_from_client_type PASSED
+tests/backend/test_order_flow.py::test_full_order_flow PASSED
+tests/backend/test_order_flow.py::test_reject_and_delete_quote PASSED
+tests/backend/test_order_flow.py::test_cancel_order_and_payment_rejection PASSED
+tests/backend/test_order_flow.py::test_simulated_payment_requires_demo_mode PASSED
+tests/backend/test_order_flow.py::test_fund_balances_and_manual_movement PASSED
+tests/backend/test_pricing.py::test_conversion_and_rounding PASSED
+tests/backend/test_pricing.py::test_billed_pounds_rounds_up[0-0] PASSED
+tests/backend/test_pricing.py::test_billed_pounds_rounds_up[1-1] PASSED
+tests/backend/test_pricing.py::test_billed_pounds_rounds_up[100-1] PASSED
+tests/backend/test_pricing.py::test_billed_pounds_rounds_up[101-2] PASSED
+tests/backend/test_pricing.py::test_billed_pounds_rounds_up[150-2] PASSED
+tests/backend/test_pricing.py::test_billed_pounds_rounds_up[300-3] PASSED
+tests/backend/test_pricing.py::test_individual_example_from_home_page PASSED
+tests/backend/test_pricing.py::test_entrepreneur_and_institution_tiers PASSED
+tests/backend/test_pricing.py::test_commission_base_includes_vendor_shipping_and_tax_but_not_customs PASSED
+tests/backend/test_pricing.py::test_discount_reduces_service_only_and_is_capped PASSED
+tests/backend/test_pricing.py::test_htg_line_not_converted_and_weight_sums_quantity PASSED
+tests/backend/test_pricing.py::test_invalid_inputs[bad0] PASSED
+tests/backend/test_pricing.py::test_invalid_inputs[bad1] PASSED
+tests/backend/test_pricing.py::test_invalid_inputs[bad2] PASSED
+tests/backend/test_pricing.py::test_payment_allocation_fills_client_funds_first PASSED
+tests/backend/test_pricing.py::test_split_service_revenue_is_exact PASSED
+tests/backend/test_security.py::test_setup_once_and_no_default_admin PASSED
+tests/backend/test_security.py::test_weak_password_rejected_at_setup PASSED
+tests/backend/test_security.py::test_password_stored_as_argon2id PASSED
+tests/backend/test_security.py::test_csrf_required_for_writes PASSED
+tests/backend/test_security.py::test_foreign_origin_rejected PASSED
+tests/backend/test_security.py::test_session_cookie_is_httponly_and_security_headers PASSED
+tests/backend/test_security.py::test_lockout_after_five_failures PASSED
+tests/backend/test_security.py::test_logout_invalidates_session PASSED
+tests/backend/test_security.py::test_role_permissions_enforced PASSED
+tests/backend/test_security.py::test_client_cannot_reach_admin_and_sees_only_own_data PASSED
+tests/backend/test_security.py::test_upload_type_checked_by_content PASSED
+tests/backend/test_stock_finance.py::test_stock_movements_and_limits PASSED
+tests/backend/test_stock_finance.py::test_sale_decrements_stock_and_records_revenue PASSED
+tests/backend/test_stock_finance.py::test_public_reservation_holds_stock_then_collect PASSED
+tests/backend/test_stock_finance.py::test_cancelled_reservation_releases_stock PASSED
+tests/backend/test_stock_finance.py::test_expenses_revenues_report_and_exports PASSED
+tests/backend/test_stock_finance.py::test_revenues_cannot_be_deleted PASSED
+tests/backend/test_translations.py::test_translation_files_complete PASSED
+
+============================= 55 passed in 13.79s ==============================
